@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Aplikace učitele</title>
+    <link rel="stylesheet" href="styles.css?v=1.1">
+</head>
+<body>
+    <div class="container">
+        <!-- Přihlášení -->
+        <div id="loginSection" class="card" style="max-width: 400px; margin: 50px auto;">
+            <h2 style="text-align: center; margin-bottom: 30px;">Přihlášení učitele</h2>
+            <div class="form-group">
+                <label for="teacherPassword">Heslo:</label>
+                <input type="password" id="teacherPassword" class="input-field" placeholder="Zadejte heslo">
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="login()">Přihlásit se</button>
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="index.html" style="color: #6b7280; text-decoration: none;">Zpět</a>
+            </div>
+        </div>
+
+        <!-- Hlavní aplikace (skrytá) -->
+        <div id="mainApp" style="display: none;">
+        <div class="header">
+            <a href="index.html" class="back-btn" onclick="logout()">Odhlásit se</a>
+            <h1>Aplikace učitele</h1>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('create')">Vytvořit test</button>
+            <button class="tab-btn" onclick="showTab('results')">Výsledky žáků</button>
+        </div>
+
+        <!-- Tab: Vytvoření testu -->
+        <div id="create-tab" class="tab-content active">
+            <div class="card">
+                <h2>Nahrát test z Word dokumentu</h2>
+                <p class="info">Formát Word souboru:<br>
+                    <code>
+                        1. Text otázky?<br>
+                        [Vložený obrázek v dokumentu]<br>
+                        A) Odpověď A<br>
+                        B) Odpověď B<br>
+                        C) Odpověď C<br>
+                        D) Odpověď D<br>
+                        Správná: B
+                    </code>
+                </p>
+                <p class="info-small">
+                    <strong>Obrázky:</strong> Vložte obrázky přímo do Word dokumentu (Vložit → Obrázky) nebo použijte URL odkaz (https://...)
+                </p>
+                
+                <div class="upload-section">
+                    <input type="file" id="wordFile" accept=".docx,.doc" style="display: none;">
+                    <button class="btn btn-primary" onclick="document.getElementById('wordFile').click()">
+                        Vybrat Word soubor
+                    </button>
+                    <button class="btn btn-secondary" onclick="cancelTest()" id="cancelTestBtn" style="display: none;">
+                        Zrušit výběr
+                    </button>
+                    <span id="fileName" class="file-name"></span>
+                </div>
+
+                <div id="testPreview" style="display: none;">
+                    <h3>Náhled testu</h3>
+                    <div id="questionsPreview"></div>
+                </div>
+
+                <div class="grading-section" id="gradingSection" style="display: none;">
+                    <h3>Nastavení hodnocení</h3>
+                    <p class="info">Nastavte minimální počet bodů pro jednotlivé známky:</p>
+                    
+                    <div class="slider-group">
+                        <label>
+                            <span class="grade-label">Známka 1:</span>
+                            <input type="range" id="grade1" min="0" max="100" value="90" oninput="updateGradeValue(1)">
+                            <span id="grade1Value" class="grade-value">90%</span>
+                        </label>
+                    </div>
+
+                    <div class="slider-group">
+                        <label>
+                            <span class="grade-label">Známka 2:</span>
+                            <input type="range" id="grade2" min="0" max="100" value="75" oninput="updateGradeValue(2)">
+                            <span id="grade2Value" class="grade-value">75%</span>
+                        </label>
+                    </div>
+
+                    <div class="slider-group">
+                        <label>
+                            <span class="grade-label">Známka 3:</span>
+                            <input type="range" id="grade3" min="0" max="100" value="60" oninput="updateGradeValue(3)">
+                            <span id="grade3Value" class="grade-value">60%</span>
+                        </label>
+                    </div>
+
+                    <div class="slider-group">
+                        <label>
+                            <span class="grade-label">Známka 4:</span>
+                            <input type="range" id="grade4" min="0" max="100" value="45" oninput="updateGradeValue(4)">
+                            <span id="grade4Value" class="grade-value">45%</span>
+                        </label>
+                    </div>
+
+                    <p class="info-small">Známka 5: méně než <span id="grade5Threshold">45</span>%</p>
+                </div>
+
+                <div id="publishSection" style="display: none;">
+                    <input type="text" id="testName" placeholder="Název testu (např. Matematika - Test 1)" class="input-field">
+                    <button class="btn btn-success" onclick="publishTest()">Publikovat test</button>
+                </div>
+
+                <div id="testLink" style="display: none;">
+                    <h3>Test byl publikován!</h3>
+                    <p>Odkaz pro žáky:</p>
+                    <div class="link-box">
+                        <input type="text" id="studentLink" readonly class="link-input">
+                        <button class="btn btn-small" onclick="copyLink()">Kopírovat</button>
+                    </div>
+                    <p class="info-small">Tento odkaz pošlete žákům emailem</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Výsledky -->
+        <div id="results-tab" class="tab-content">
+            <div class="card">
+                <h2>Výsledky žáků</h2>
+                <div class="test-selector">
+                    <label>Vyberte test:</label>
+                    <select id="testSelector" onchange="loadResults()">
+                        <option value="">-- Vyberte test --</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="deleteTest()" id="deleteTestBtn" style="display: none; margin-top: 10px;">
+                        Smazat vybraný test
+                    </button>
+                </div>
+
+                <div id="resultsContainer">
+                    <p class="info">Vyberte test pro zobrazení výsledků</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="exportResults()" id="exportBtn" style="display: none;">
+                    Exportovat do CSV
+                </button>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script type="module" src="ucitel.js?v=1.1"></script>
+</body>
+</html>

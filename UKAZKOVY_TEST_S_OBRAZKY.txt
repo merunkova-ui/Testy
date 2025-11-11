@@ -1,0 +1,88 @@
+UKÁZKOVÝ TEST S OBRÁZKY - ZEMĚPIS
+
+1. Jaká je vlajka České republiky?
+https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_Czech_Republic.svg/320px-Flag_of_the_Czech_Republic.svg.png
+A) Červeno-modrá
+B) Bílo-červeno-modrá
+C) Červeno-bílá
+D) Modro-bílá
+Správná: B
+
+2. Kolik kontinentů je na Zemi?
+A) 5
+B) 6
+C) 7
+D) 8
+Správná: C
+
+3. Která planeta je na obrázku? (Mars)
+https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/320px-OSIRIS_Mars_true_color.jpg
+A) Venuše
+B) Mars
+C) Jupiter
+D) Saturn
+Správná: B
+
+4. Jaké je hlavní město Francie?
+A) Marseille
+B) Lyon
+C) Paříž
+D) Nice
+Správná: C
+
+5. Co je na této mapě? (Evropa)
+https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Europe_orthographic_Caucasus_Urals_boundary_%28with_borders%29.svg/320px-Europe_orthographic_Caucasus_Urals_boundary_%28with_borders%29.svg.png
+A) Asie
+B) Afrika
+C) Evropa
+D) Austrálie
+Správná: C
+
+NÁVOD PRO POUŽITÍ OBRÁZKŮ:
+===========================
+
+VARIANTA 1: URL odkazy (doporučeno)
+------------------------------------
+- Vložte URL adresu obrázku na samostatný řádek pod otázkou
+- Obrázek musí být veřejně dostupný na internetu
+- Podporované formáty: .jpg, .jpeg, .png, .gif, .bmp, .webp
+
+Příklad:
+1. Jaká je tato vlajka?
+https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_Czech_Republic.svg/320px-Flag_of_the_Czech_Republic.svg.png
+A) Česká republika
+B) Slovensko
+C) Polsko
+D) Rakousko
+Správná: A
+
+
+VARIANTA 2: Vložené obrázky do Wordu
+-------------------------------------
+1. Otevřete Word dokument
+2. Napište otázku
+3. Klikněte "Vložit" → "Obrázky" → vyberte soubor
+4. Pokračujte s odpověďmi A-D
+
+Příklad v Word dokumentu:
+1. Jaká je tato vlajka?
+[Sem vložte obrázek v Word dokumentu]
+A) Česká republika
+B) Slovensko
+C) Polsko
+D) Rakousko
+Správná: A
+
+
+TIP: Kde najít obrázky?
+-----------------------
+1. Wikimedia Commons: commons.wikimedia.org (zdarma, veřejné)
+2. Pixabay: pixabay.com (zdarma)
+3. Unsplash: unsplash.com (zdarma)
+4. Google Images (vyberte "Označeno k opakovanému použití")
+
+DŮLEŽITÉ:
+---------
+- Ujistěte se, že máte právo používat obrázky
+- Pro školu obvykle stačí obrázky z Wikimedia Commons
+- URL musí být přímý odkaz na obrázek (končí na .jpg, .png, atd.)

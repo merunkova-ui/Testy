@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Aplikace žáka</title>
+    <link rel="stylesheet" href="styles.css?v=1.1">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="back-btn">Zpět</a>
+            <h1>Testová aplikace</h1>
+        </div>
+
+        <!-- Úvodní formulář -->
+        <div id="studentForm" class="card">
+            <h2 id="testTitle">Načítání testu...</h2>
+            <p class="info">Vyplňte své údaje před zahájením testu:</p>
+            
+            <div class="form-group">
+                <label for="studentName">Jméno:</label>
+                <input type="text" id="studentName" class="input-field" placeholder="Vaše jméno" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentSurname">Příjmení:</label>
+                <input type="text" id="studentSurname" class="input-field" placeholder="Vaše příjmení" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentClass">Třída:</label>
+                <input type="text" id="studentClass" class="input-field" placeholder="např. 9.A" required>
+            </div>
+
+            <button class="btn btn-primary" onclick="startTest()">Začít test</button>
+        </div>
+
+        <!-- Test -->
+        <div id="testSection" style="display: none;">
+            <div class="card">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p class="progress-text">Otázka <span id="currentQuestion">1</span> z <span id="totalQuestions">0</span></p>
+
+                <div id="questionContainer"></div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn" style="display: none;">Předchozí</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">Další</button>
+                    <button class="btn btn-success" onclick="submitTest()" id="submitBtn" style="display: none;">Odevzdat test</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Výsledky -->
+        <div id="resultsSection" style="display: none;">
+            <div class="card">
+                <h2>Test dokončen!</h2>
+                
+                <div class="result-summary">
+                    <div class="result-item">
+                        <span class="result-label">Vaše jméno:</span>
+                        <span id="resultName" class="result-value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Získané body:</span>
+                        <span id="resultScore" class="result-value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Úspěšnost:</span>
+                        <span id="resultPercentage" class="result-value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Známka:</span>
+                        <span id="resultGrade" class="result-value grade-display"></span>
+                    </div>
+                </div>
+
+                <h3>Správné odpovědi:</h3>
+                <div id="correctAnswers"></div>
+
+                <button class="btn btn-primary" onclick="location.reload()">Zpět na začátek</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="zak.js?v=1.1"></script>
+</body>
+</html>

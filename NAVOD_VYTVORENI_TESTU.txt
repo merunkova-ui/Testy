@@ -1,0 +1,108 @@
+NÁVOD - Jak vytvořit Word dokument (.docx) s testem
+
+KROK 1: Otevřete Microsoft Word
+---------------------------------
+1. Spusťte Microsoft Word
+2. Vytvořte nový prázdný dokument
+
+KROK 2: Zkopírujte obsah testu
+-------------------------------
+1. Otevřete soubor "UKAZKOVY_TEST.txt"
+2. Označte veškerý text (Ctrl + A)
+3. Zkopírujte (Ctrl + C)
+4. Přejděte do Word dokumentu
+5. Vložte text (Ctrl + V)
+
+KROK 3: Uložte jako .docx
+-------------------------
+1. Klikněte "Soubor" → "Uložit jako"
+2. Vyberte umístění: Desktop\testy
+3. Název souboru: "Test_Prirodoveda"
+4. Formát: "Word dokument (*.docx)"
+5. Klikněte "Uložit"
+
+KROK 4: Nahrajte do aplikace
+-----------------------------
+1. Otevřete aplikaci učitele (http://localhost:8000/ucitel.html)
+2. Přihlaste se heslem: ucitel
+3. Klikněte "Vybrat Word soubor"
+4. Vyberte "Test_Prirodoveda.docx"
+5. Nastavte hodnocení a publikujte
+
+═══════════════════════════════════════════════════════════════
+
+FORMÁT TESTU - PRAVIDLA:
+═══════════════════════════════════════════════════════════════
+
+✓ Správný formát:
+  1. Text otázky?
+  A) Odpověď A
+  B) Odpověď B
+  C) Odpověď C
+  D) Odpověď D
+  Správná: B
+
+✓ Každá otázka začíná číslem a tečkou: "1. "
+✓ Odpovědi začínají písmenem A-D s závorkou: "A) "
+✓ Správná odpověď: "Správná: X" (kde X je A, B, C nebo D)
+✓ Mezi otázkami může být prázdný řádek
+✓ Velikost písmen u "Správná:" musí být přesně jak je uvedeno
+
+✗ Časté chyby:
+  ✗ Správna: A (bez č/háček)
+  ✗ spravna: A (malé písmeno)
+  ✗ Správná A (bez dvojtečky)
+  ✗ Správná odpověď: A (navíc slovo "odpověď")
+
+═══════════════════════════════════════════════════════════════
+
+DALŠÍ UKÁZKY TESTŮ:
+═══════════════════════════════════════════════════════════════
+
+MATEMATIKA:
+-----------
+1. Kolik je 15 + 27?
+A) 40
+B) 42
+C) 44
+D) 46
+Správná: B
+
+ANGLIČTINA:
+-----------
+1. Jak se anglicky řekne "stůl"?
+A) Chair
+B) Table
+C) Desk
+D) Window
+Správná: B
+
+DĚJEPIS:
+--------
+1. Kdo objevil Ameriku?
+A) Marco Polo
+B) Kryštof Kolumbus
+C) Vasco da Gama
+D) Ferdinand Magellan
+Správná: B
+
+═══════════════════════════════════════════════════════════════
+
+RYCHLÝ ZPŮSOB (bez Wordu):
+═══════════════════════════════════════════════════════════════
+
+Pokud nemáte Word, můžete použít:
+
+1. Google Docs (docs.google.com)
+   - Vložte text
+   - Stáhněte jako .docx (Soubor → Stáhnout → Microsoft Word)
+
+2. LibreOffice Writer (zdarma)
+   - Stáhněte z libreoffice.org
+   - Vložte text a uložte jako .docx
+
+3. Microsoft Word Online (office.com)
+   - Přihlaste se účtem Microsoft
+   - Vytvořte dokument a stáhněte
+
+═══════════════════════════════════════════════════════════════
